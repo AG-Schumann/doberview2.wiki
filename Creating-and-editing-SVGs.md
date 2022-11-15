@@ -33,7 +33,7 @@ You then need to define what will happen to the element when each of these class
       fill:#808080; 
     }
 
-More complicated examples where different elements behave in different ways can be achieved by assigning additional classes. The following stylesheet can be used to make a pump symbol spin when it is activated. The spinning element is assigned the class `spin`, `on` or `off` will be added automatically by doberman. In the case of spinning, you would also need to set the `transform-origin` of the spinning elements, on an element-by-element basis, e.g. `transform-origin:11% 57.5%` within the style attribute.
+More complicated examples where different elements behave in different ways can be achieved by assigning additional classes. The following stylesheet can be used to make a pump symbol spin when it is activated. The spinning element is assigned the class `spin`, while `on` or `off` will be added automatically by doberman. In the case of spinning, you would also need to set the `transform-origin` of the spinning elements, on an element-by-element basis, e.g. `transform-origin:11% 57.5%` within the style attribute.
 
     @keyframes spin {
         from {transform:rotate(0deg);}
@@ -44,3 +44,44 @@ More complicated examples where different elements behave in different ways can 
       animation: spin 4s infinite linear;
       transform: translate(100px, 100px);
     }
+
+## Visual features
+![grafik](https://user-images.githubusercontent.com/22192046/201922751-2a60d329-8445-449d-aa97-9c6d0ecc963e.png)
+
+Parts of the image can also be modified to create complex visualisation using their built-in attributes. In this example the blue rectangle's height is adjusted corresponding the mass of liquid nitrogen also shown in the sensor box. For each attribute to be adjusted, you need to add a `property` tag to the SVG. These all belong in the non-standard tag `metadata`, which you can add directly within the top-level `svg` tag using the XML editor. The property tag needs the following attributes. The XML code for the example shown above is below the list.
+  * targetId: the id of the element you want to change (of course, you also need to give the element this id). In this example the blue rectange was assigned the id `n2dewarfill`.
+  * targetAttribute: the attribute you wish to modify. Here we want to change the height of the box.
+  * offset: a numerical offset to add to the value from the sensor, before changing the attribute
+  * scaling: a numerical scaling to apply to the value, before adding the offset. The attribute will be set to `offset + scaling * SENSOR_READING`.
+  * sensor: the sensor from which to take the data
+  * min: a minimum value for the attribute (to avoid negative heights, and other strange features)
+  * max: a maximum value for the attribute (to avoid dewars over-filling and other strange quirks)
+
+For the above image, the XML is below, to give a concrete example. Note that both the height and y have to be modified, since otherwise the top of the box would be fixed, not the bottom.
+
+    <svg:svg 
+       ... >
+      ....
+      <svg:rect
+         style="fill:#2c5aa0;fill-opacity:1;stroke:none;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         id="n2dewarfill"
+         width="45.767387"
+         height="35.180824"
+         x="12.921951"
+         y="38.966217" />
+      ...
+      <metadata>
+        <property
+           targetId="n2dewarfill"
+           targetAttribute="height"
+           offset="-27.776"
+           scaling="0.217"
+           sensor="M_TS_01" />
+        <property
+           targetId="n2dewarfill"
+           targetAttribute="y"
+           offset="101.923"
+           scaling="-0.217"
+           sensor="M_TS_01" />
+      </metadata>
+    </svg:svg>
