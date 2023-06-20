@@ -18,6 +18,10 @@ The text fields for the sensor name (in this case T_IC_17), units and value will
 
 Sometimes you might want a sensor's value displayed in a non-standard way. For example, here the target of a control loop is shown with a target symbol and no sensor name. To achieve this, add a text field to the image where you want the value to be shown. You need to find the innermost element which contains an XML text node, whose text value is the text that is shown in the image. Set its id to `value_SENSOR`. As for sensor boxes, you can optionally use a hypen to add a suffix. Examples would be `value_T_IC_17` or `value_T_IC_17-something`.
 
+## Sensor details
+
+If you just want to add interactivity to an element to display the sensor details box, give its ID the suffix `-sensdet_SENSOR`, (optionally with a suffix separated by a hyphen) e.g. `fcfill-sensdet_X_GS_01`. Note that in this case underscores in the IDare forbidden, except in the sensor name.
+
 ## Valves
 ![grafik](https://user-images.githubusercontent.com/22192046/201919369-a33b2b9f-637a-41cb-994d-0eed63934792.png)
 
