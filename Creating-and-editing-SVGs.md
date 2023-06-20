@@ -16,7 +16,7 @@ The text fields for the sensor name (in this case T_IC_17), units and value will
 ## Value fields
 ![grafik](https://user-images.githubusercontent.com/22192046/201919006-e03fca08-b54a-45b8-8697-b71d9e44b116.png)
 
-Sometimes you might want a sensor's value displayed in a non-standard way. For example, here the target of a control loop is shown with a target symbol and no sensor name. To achieve this, add a text field to the image where you want the value to be shown. You need to find the innermost element which contains an XML text node, whose text value is the text that is shown in the image. Set it's id to `value_SENSOR`. As for sensor boxes, you can optionally use a hypen to add a suffix. Examples would be `value_T_IC_17` or `value_T_IC_17-something`.
+Sometimes you might want a sensor's value displayed in a non-standard way. For example, here the target of a control loop is shown with a target symbol and no sensor name. To achieve this, add a text field to the image where you want the value to be shown. You need to find the innermost element which contains an XML text node, whose text value is the text that is shown in the image. Set its id to `value_SENSOR`. As for sensor boxes, you can optionally use a hypen to add a suffix. Examples would be `value_T_IC_17` or `value_T_IC_17-something`.
 
 ## Valves
 ![grafik](https://user-images.githubusercontent.com/22192046/201919369-a33b2b9f-637a-41cb-994d-0eed63934792.png)
